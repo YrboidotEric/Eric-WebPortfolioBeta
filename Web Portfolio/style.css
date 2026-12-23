@@ -1,0 +1,387 @@
+/* =====================================================================
+   Designed on a 1920 x 1080 canvas.  1rem = 16px at 1920x1080 and the
+   whole page scales proportionally to fit any window (see html font-size).
+   ===================================================================== */
+:root{
+  --mint:#f0ffff;
+  --teal:#087d74;
+  --grid:rgba(255,255,255,.24);
+  --slate:#26505f;
+  --gold:#ffe14d;
+  --muted:#3d5d67;
+  --paper:#84c1c1;
+  --ink:#1b2b30;
+  --frame:#8b5cf6;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --font:"Century Gothic","CenturyGothic","Jost","Josefin Sans",system-ui,sans-serif;
+  --font-contact:"HK Grotesk","Hanken Grotesk",system-ui,sans-serif;
+  --font-display:"Oswald","Arial Narrow",sans-serif;   /* name heading — tell me if yours differs */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:min(calc(100vw / 120),calc(100vh / 67.5))}
+body{font-family:var(--font);background:var(--teal);color:var(--ink)}
+a{color:inherit}
+:focus-visible{outline:.2rem solid var(--gold);outline-offset:.2rem}
+
+.app{width:100%;height:100vh;display:grid;grid-template-columns:30rem 1fr;background:var(--mint);overflow:hidden}
+
+/* ---------------- Sidebar ---------------- */
+.sidebar{display:flex;flex-direction:column;padding:3.4rem 3rem 2rem;background:var(--mint);z-index:3}
+.avatar{position:relative;display:block;width:22rem;aspect-ratio:398/352;margin:0 auto 2.5rem}
+.avatar img{position:absolute;display:block;transition:opacity .25s,transform .5s cubic-bezier(.34,1.5,.5,1)}
+.avatar .stars{inset:0;width:100%;height:100%}
+.avatar .face{left:22%;top:28.7%;width:56%;height:auto}
+.avatar .s-b,.avatar .f-b{opacity:0}                           /* doodle 2 appears while hovering the avatar */
+.avatar:hover .s-a,.avatar:hover .f-a,.avatar:focus-visible .s-a,.avatar:focus-visible .f-a{opacity:0}
+.avatar:hover .s-b,.avatar:hover .f-b,.avatar:focus-visible .s-b,.avatar:focus-visible .f-b{opacity:1}
+.avatar:hover .stars{transform:rotate(5deg) scale(1.05)}
+.avatar:hover .face{transform:translateY(-.4rem) rotate(-2deg)}
+
+.tagline{
+  border-top:.12rem solid #4a9a98;border-bottom:.12rem solid #4a9a98;padding:1rem 0;
+  font-size:1.6rem;line-height:2.1rem;letter-spacing:.08em;
+}
+.cv{
+  align-self:flex-start;margin-top:2.6rem;padding:.9rem 2.4rem;border-radius:99rem;background:var(--slate);color:#fff;
+  font-size:1.3rem;font-weight:700;letter-spacing:.12em;text-decoration:none;transition:background .2s,transform .2s;
+}
+.cv:hover{background:#1a3a46;transform:translateY(-.2rem)}
+.contact{margin-top:auto;font-family:var(--font-contact)}
+.contact h2{font-size:1.7rem;letter-spacing:.14em;color:var(--muted);font-weight:700;margin-bottom:1.1rem}
+.contact ul{list-style:none}
+.contact li{line-height:2.3rem}
+.contact a{font-size:1.5rem;letter-spacing:.1em;color:var(--muted);font-weight:700;text-decoration:none;transition:color .2s}
+.contact a:hover{color:var(--slate)}
+.copy{margin-top:1.5rem;font-size:1.45rem;letter-spacing:.12em;color:var(--muted);font-weight:700}
+
+/* ---------------- Stage ---------------- */
+.stage{position:relative;overflow:hidden;background:var(--teal)}
+/* graph-paper area: inset from the stage edges, 5.1rem cells */
+.grid{
+  position:absolute;left:4.4rem;right:3.6rem;top:2.9rem;bottom:0;
+  border-top:.2rem solid var(--grid);border-left:.2rem solid var(--grid);border-right:.2rem solid var(--grid);
+  background-image:
+    linear-gradient(var(--grid) .2rem,transparent .2rem),
+    linear-gradient(90deg,var(--grid) .2rem,transparent .2rem);
+  background-size:5.125rem 5.125rem;background-position:-.2rem -.2rem;
+}
+/* torn paper (CSS stand-in until the PNG is wired in) */
+/* torn paper: the supplied PNG (WebP copy), anchored to the bottom so the torn edge sits ~28.6rem above it */
+.torn{
+  position:absolute;left:-18%;width:124%;height:69.4rem;bottom:-40.8rem;pointer-events:none;z-index:1;
+  background:url("assets/PaperTorn.webp") 0 0/100% 100% no-repeat;
+}
+
+/* nav pill: 41.5 x 4.6rem, 5.9rem from top, 8.3rem from right */
+.nav{
+  position:absolute;top:5.9rem;right:8.3rem;z-index:5;display:flex;align-items:center;height:4.6rem;padding:.45rem;
+  background:var(--mint);border-radius:99rem;box-shadow:0 .8rem 1.8rem rgba(0,0,0,.25);
+}
+.nav a{
+  position:relative;z-index:1;width:13.8rem;height:100%;display:grid;place-items:center;text-decoration:none;
+  font-size:1.2rem;font-weight:700;letter-spacing:.1em;border-radius:99rem;color:#111;
+  transition:color .35s,letter-spacing .35s,transform .35s cubic-bezier(.34,1.6,.5,1);
+}
+.nav a:hover{transform:translateY(-.2rem);letter-spacing:.17em}
+.nav a::after{ /* little "pin" that pops in under the hovered tab */
+  content:"";position:absolute;bottom:.4rem;width:.45rem;height:.45rem;border-radius:50%;background:var(--teal);
+  transform:scale(0);transition:transform .35s cubic-bezier(.34,1.9,.5,1);
+}
+.nav a:hover::after{transform:scale(1)}
+.nav a[aria-current="page"]{color:#fff}
+.nav a[aria-current="page"]::after{background:var(--gold)}
+/* gliding, stretching highlight */
+.nav-ind{
+  position:absolute;top:.45rem;bottom:.45rem;left:0;width:var(--iw,13.8rem);translate:var(--ix,0px) 0;
+  border-radius:99rem;background:var(--slate);box-shadow:0 .5rem 1rem rgba(38,80,95,.45);opacity:0;scale:.6;
+  transition:translate .6s cubic-bezier(.34,1.45,.5,1),width .6s cubic-bezier(.34,1.45,.5,1),opacity .3s,scale .45s cubic-bezier(.34,1.8,.5,1);
+}
+.nav-ind.on{opacity:1;scale:1}
+.nav-ind.no-anim{transition:none}
+.nav-ind.stretch{animation:stretch .6s ease}
+@keyframes stretch{0%{scale:1 1}35%{scale:1.16 .84}70%{scale:.97 1.07}100%{scale:1 1}}
+/* nav drops in after the intro */
+.nav{transition:translate .9s cubic-bezier(.34,1.5,.5,1) .35s,opacity .5s .35s}
+body:not(.intro-done) .nav{translate:0 -12rem;opacity:0}
+
+.view{position:absolute;inset:0;z-index:2;display:none}
+.view.active{display:block;z-index:3;animation:dropIn .9s backwards}
+.view.leaving{display:block;z-index:2;pointer-events:none;animation:dropOut .5s cubic-bezier(.5,0,.9,.6) both}
+@keyframes dropIn{
+  0%{transform:translateY(-105%);animation-timing-function:cubic-bezier(.5,0,.9,.6)}
+  58%{transform:translateY(1.8%);animation-timing-function:ease-out}
+  80%{transform:translateY(-.7%);animation-timing-function:ease-in-out}
+  100%{transform:none}
+}
+@keyframes dropOut{to{transform:translateY(60%);opacity:0}}
+.view.active .skill{animation:cardDrop .8s cubic-bezier(.3,1.4,.5,1) backwards}
+.view.active .skill:nth-child(1){animation-delay:.18s}
+.view.active .skill:nth-child(2){animation-delay:.28s}
+.view.active .skill:nth-child(3){animation-delay:.38s}
+@keyframes cardDrop{from{translate:0 -12rem;rotate:-4deg;opacity:0}}
+.card{background:var(--mint);border-radius:6rem;box-shadow:0 1.4rem 2.4rem rgba(0,0,0,.28)}
+
+/* ---------------- Home ---------------- */
+.hero{position:absolute;left:50%;top:31.6rem;transform:translate(-50%,-50%);text-align:center}
+.hero h1{
+  width:46rem;height:8.3rem;display:grid;place-items:center;
+  font-family:var(--font-display);font-weight:700;font-size:5.2rem;letter-spacing:.08em;
+  color:var(--slate);background:var(--mint);border-radius:2.6rem;box-shadow:0 1rem 2rem rgba(0,0,0,.3);
+}
+.hero p{margin-top:2rem;color:var(--gold);text-shadow:0 .1rem .3rem rgba(0,0,0,.4);font-weight:700;font-size:2.1rem;letter-spacing:.16em}
+
+/* ---------------- About: 71.3 x 36.4rem, 17rem from top ---------------- */
+.about-card{
+  position:absolute;top:17rem;left:50%;transform:translateX(-50%);width:71.3rem;min-height:36.4rem;
+  padding:5rem 4rem;border-radius:6rem;display:grid;gap:2.1rem;align-content:center;
+  font-size:1.65rem;line-height:2.1rem;letter-spacing:.08em;
+}
+
+/* ---------------- Skills: 3 cards of 22 x 42.3rem, 3.8rem gaps, 14.7rem from top ---------------- */
+.skills{position:absolute;top:14.7rem;left:50%;transform:translateX(-50%);display:flex;gap:3.8rem}
+.skill{
+  position:relative;width:22rem;height:42.3rem;border:.15rem solid rgba(255,255,255,.4);border-radius:6.5rem;
+  background:var(--slate);color:#fff;cursor:default;font:inherit;overflow:hidden;
+  box-shadow:0 1.4rem 2.4rem rgba(0,0,0,.3);transition:background .3s,color .3s,transform .3s;
+}
+.skill:hover,.skill.open{transform:translateY(-.3rem)}
+.skill .front,.skill .back{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;transition:opacity .25s}
+.skill .front{padding-top:6.8rem}
+.skill .front img{display:block;height:auto;max-width:none}
+.skill .front img + h3{margin-top:1rem}
+.skill:nth-child(1) .front img{width:14.4rem;margin:.25rem 0}
+.skill:nth-child(2) .front img{width:11.9rem;margin:1.2rem 0}
+.skill:nth-child(3) .front img{width:12.6rem;margin:2.2rem 0}
+.skill h3{font-size:2.4rem;letter-spacing:.07em;line-height:3.5rem;font-weight:700}
+.skill .back{opacity:0;pointer-events:none;text-align:center;color:var(--ink)}
+.skill .back h3{width:100%;padding:3rem 1.6rem 1.6rem;font-size:1.25rem;line-height:1.8rem;letter-spacing:.12em;border-bottom:.12rem solid var(--slate)}
+.skill .back p{padding:0 2rem;margin-top:2.2rem;font-size:1.4rem;line-height:2.1rem;letter-spacing:.07em}
+.skill .back h3 + p{margin-top:3rem}
+.skill .bar{position:absolute;left:50%;transform:translateX(-50%);bottom:1.3rem;width:14.2rem;height:1.4rem;border-radius:99rem;background:#a8cfcf;transition:background .3s}
+.skill.open{background:var(--mint);border-color:var(--slate)}
+.skill.open .front{opacity:0}.skill.open .back{opacity:1;pointer-events:auto}
+.skill.open .bar{background:var(--slate)}
+.skill .hint{display:none;margin-top:1.2rem;font-size:1.2rem;letter-spacing:.12em;opacity:.75}
+@media (hover:none){.skill .hint{display:block}.skill{cursor:pointer}}
+
+/* ---------------- Projects: 71.4rem wide, 15rem from top ---------------- */
+.projects{position:absolute;top:15rem;left:50%;transform:translateX(-50%);width:71.4rem}
+.discover{
+  position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;width:100%;height:8.5rem;
+  padding:0 1rem 0 6.8rem;border:0;border-radius:99rem;background:#cfe9e9;color:#3b4d54;font:inherit;
+  letter-spacing:.16em;font-size:2rem;text-transform:uppercase;cursor:pointer;box-shadow:0 1rem 2rem rgba(0,0,0,.28);
+}
+.discover:hover{background:#d8f0f0}
+.chev{width:6.6rem;height:6.6rem;flex:none;display:block}
+.discover[aria-expanded="true"] .chev{transform:rotate(180deg)}
+
+
+/* expanded: one white card that starts at the top of the Discover bar and runs underneath it */
+
+
+
+
+.dd-card ol{list-style:none;display:grid;gap:3.4rem}
+.dd-card h3{color:var(--slate);font-size:1.95rem;line-height:2.4rem;letter-spacing:.05em;font-weight:700;margin-bottom:.6rem}
+.dd-card h3 a{color:inherit;text-decoration:none;border-bottom:.15rem solid transparent;transition:border-color .2s}
+.dd-card h3 a:hover{border-bottom-color:var(--slate)}
+.tags{display:flex;gap:1rem}
+.tags span{font-size:1.5rem;letter-spacing:.07em;padding:.1rem 1.4rem;border-radius:99rem;background:#d3ecec;color:var(--slate);font-weight:700}
+.note{margin-top:4.2rem;font-size:1.1rem;letter-spacing:.08em;color:var(--muted)}
+
+/* ---------------- Small screens: drop the fixed canvas ---------------- */
+@media (max-width:860px){
+  html{font-size:16px}
+  body{display:block}
+  .app{height:auto;min-height:100vh;grid-template-columns:1fr}
+  .sidebar{padding:20px;flex-direction:row;flex-wrap:wrap;gap:14px;align-items:center}
+  .avatar{width:120px;margin:0}
+  .tagline{flex:1 1 220px;font-size:.85rem;line-height:1.35}
+  .cv{margin:0;font-size:.8rem}
+  .contact{flex:1 1 100%;margin:0}.contact h2{font-size:.9rem}.contact a{font-size:.85rem}
+  .contact ul{display:flex;gap:16px}.contact li{line-height:1.6}
+  .copy{display:none}
+  .stage{min-height:46rem}
+  .nav{top:1rem;right:auto;left:50%;transform:translateX(-50%);height:2.8rem}
+  .nav a{width:5.6rem;font-size:.7rem}
+  .grid{left:.8rem;right:.8rem;top:.8rem;background-size:2.4rem 2.4rem}
+  .hero{top:19rem}.hero h1{width:15rem;height:3.6rem;font-size:1.8rem;border-radius:1rem}.hero p{font-size:.95rem;margin-top:.8rem}
+  .about-card{top:5rem;width:calc(100% - 2rem);min-height:0;padding:2rem 1.4rem;font-size:.9rem;line-height:1.4;gap:1rem;border-radius:2rem}
+  .skills{top:5rem;flex-direction:column;gap:1rem;width:calc(100% - 3rem)}
+  .skill{width:100%;height:12rem;border-radius:2.4rem}
+  .skill .front{padding-top:1.6rem}.skill h3{font-size:1rem;line-height:1.3}
+  .skill .back h3{padding:1rem .8rem .6rem;font-size:.7rem;line-height:1.2}.skill .back p{margin-top:.6rem;font-size:.75rem;line-height:1.3}.skill .back h3 + p{margin-top:.8rem}
+  .skill .bar{width:6rem;height:.6rem;bottom:.6rem}.skill .hint{font-size:.7rem;margin-top:.3rem}
+  .projects{top:5rem;width:calc(100% - 2rem)}
+  .discover{height:3.6rem;padding-left:2rem;font-size:.9rem}.chev{width:2.8rem;height:2.8rem}
+
+  .dd-card h3{font-size:.95rem;line-height:1.3}.tags span{font-size:.75rem}.dd-card ol{gap:1.4rem}.note{font-size:.7rem;margin-top:1.4rem}
+}
+/* ---------------- Intro splash (slides up to reveal the site) ---------------- */
+.splash{
+  position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--teal);cursor:pointer;
+  transition:transform .9s cubic-bezier(.77,0,.18,1);
+}
+.splash.leaving{transform:translateY(-100%)}
+.splash .grid{left:5.8rem;right:5.8rem;top:5rem;bottom:4.5rem;border-bottom:.2rem solid var(--grid)}
+.splash-inner{position:relative;display:flex;flex-direction:column;align-items:center;animation:rise .8s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(2rem)}to{opacity:1;transform:none}}
+.splash-face{width:15rem;margin-bottom:3.2rem;filter:drop-shadow(.5rem .7rem .7rem rgba(0,0,0,.4))}
+.splash-name{
+  width:63rem;height:11rem;display:grid;place-items:center;border-radius:3.4rem;background:var(--mint);
+  font-family:var(--font-display);font-weight:700;font-size:7.2rem;letter-spacing:.08em;color:var(--slate);
+  box-shadow:0 1.2rem 2.4rem rgba(0,0,0,.3);
+}
+.splash-role{margin-top:2.4rem;color:#ffe14d;font-weight:700;font-size:2.9rem;letter-spacing:.16em}
+@media (max-width:860px){
+  .splash-face{width:9rem;margin-bottom:1.6rem}
+  .splash-name{width:min(90vw,26rem);height:5.2rem;font-size:3rem;border-radius:1.6rem}
+  .splash-role{font-size:1.3rem}
+  .splash .grid{left:1rem;right:1rem;top:1rem;bottom:1rem}
+}
+/* splash hint */
+.splash:focus-visible{outline-offset:-1rem}
+.splash-hint{
+  position:absolute;left:0;right:0;bottom:8rem;display:flex;flex-direction:column;align-items:center;gap:.3rem;
+  color:#d9f3f0;font-size:1.5rem;letter-spacing:.22em;text-transform:uppercase;animation:nudge 1.8s ease-in-out infinite;
+}
+.splash-hint svg{width:3rem;height:3rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@keyframes nudge{0%,100%{transform:translateY(0);opacity:.65}50%{transform:translateY(-.9rem);opacity:1}}
+
+/* ---------------- Projects: bar + simple drop-down + separate description ---------------- */
+.projects{transition:translate .6s cubic-bezier(.65,0,.25,1)}
+.projects.open{translate:0 -3rem}                 /* nudge up so the open list + description fit */
+.discover{transition:background .25s,transform .25s}
+.discover:active{transform:scale(.985)}
+.chev{transition:transform .6s cubic-bezier(.34,1.6,.5,1)}
+
+.dropdown{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.65,0,.25,1)}
+.dropdown-inner{min-height:0;overflow:hidden;padding:0 4rem 4rem;margin:0 -4rem -4rem}   /* padding keeps the card shadow from being clipped */
+.dd-card{
+  margin-top:1.4rem;padding:2.2rem 4.9rem;border-radius:4.4rem;
+  visibility:hidden;opacity:0;transform:translateY(-1.2rem);
+  transition:opacity .3s,transform .5s,visibility 0s .6s;
+}
+.projects.open .dropdown{grid-template-rows:1fr}
+.projects.open .dd-card{visibility:visible;opacity:1;transform:none;transition:opacity .4s .1s,transform .6s .05s cubic-bezier(.3,1.2,.5,1),visibility 0s}
+.dd-card ol{gap:1.6rem}
+.dd-card h3{font-size:1.8rem;line-height:2.2rem;margin-bottom:.4rem}
+.dd-card .tags span{font-size:1.35rem}
+.dd-card .note{margin-top:1.6rem}
+.projects.open .dd-card li{animation:itemIn .55s cubic-bezier(.3,1.4,.5,1) backwards}
+.projects.open .dd-card li:nth-child(1){animation-delay:.2s}
+.projects.open .dd-card li:nth-child(2){animation-delay:.28s}
+.projects.open .dd-card li:nth-child(3){animation-delay:.36s}
+@keyframes itemIn{from{opacity:0;transform:translateY(-1.2rem)}}
+
+.desc-card{
+  margin-top:6.7rem;padding:3.4rem 2.8rem;border-radius:6rem;font-size:1.55rem;line-height:2.1rem;letter-spacing:.09em;
+  transition:margin-top .6s cubic-bezier(.65,0,.25,1);
+}
+.projects.open .desc-card{margin-top:2.4rem}
+
+/* ---------------- Scroll direction: going back up reverses the motion ---------------- */
+.view.active.up{animation-name:riseIn}
+.view.leaving.up{animation-name:riseOut}
+@keyframes riseIn{
+  0%{transform:translateY(105%);animation-timing-function:cubic-bezier(.5,0,.9,.6)}
+  58%{transform:translateY(-1.8%);animation-timing-function:ease-out}
+  80%{transform:translateY(.7%);animation-timing-function:ease-in-out}
+  100%{transform:none}
+}
+@keyframes riseOut{to{transform:translateY(-60%);opacity:0}}
+.view.active.up .skill{animation-name:cardRise}
+@keyframes cardRise{from{translate:0 12rem;rotate:4deg;opacity:0}}
+
+/* section dots */
+.pager{position:absolute;right:1.5rem;top:50%;translate:0 -50%;z-index:6;display:flex;flex-direction:column;align-items:center;gap:1.2rem;transition:opacity .6s .5s}
+body:not(.intro-done) .pager{opacity:0}
+.pager a{display:block;width:1rem;height:1rem;border-radius:99rem;background:rgba(255,255,255,.45);transition:height .55s cubic-bezier(.34,1.6,.5,1),background .3s,transform .3s}
+.pager a:hover{background:#fff;transform:scale(1.3)}
+.pager a.active{height:3.2rem;background:var(--gold)}
+
+@media (max-width:860px){
+  .projects.open{translate:none}
+  .desc-card{margin-top:1.4rem;padding:1.4rem;font-size:.85rem;line-height:1.4;border-radius:2rem}
+  .projects.open .desc-card{margin-top:1rem}
+  .dd-card{padding:1.4rem;border-radius:2rem}
+  .dd-card h3{font-size:.95rem;line-height:1.3}.dd-card .tags span{font-size:.75rem}.dd-card .note{font-size:.7rem;margin-top:1rem}
+  .pager{display:none}
+  .splash-hint{font-size:.85rem;bottom:3rem}.splash-hint svg{width:2rem;height:2rem}
+}
+/* =================== Presentation polish =================== */
+/* easier reading: tighter tracking on paragraphs */
+.about-card,.desc-card{letter-spacing:.04em}
+.tagline{letter-spacing:.05em}
+.stage{cursor:crosshair}
+.stage a,.stage button{cursor:pointer}
+
+/* blueprint details: crop marks + cursor spotlight on the grid */
+.grid::before{
+  content:"";position:absolute;inset:-.9rem;pointer-events:none;opacity:.75;
+  background:
+    linear-gradient(#fff,#fff) 0 0/1.8rem .15rem no-repeat,
+    linear-gradient(#fff,#fff) 0 0/.15rem 1.8rem no-repeat,
+    linear-gradient(#fff,#fff) 100% 0/1.8rem .15rem no-repeat,
+    linear-gradient(#fff,#fff) 100% 0/.15rem 1.8rem no-repeat;
+}
+.grid::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.75) .2rem,transparent .2rem),linear-gradient(90deg,rgba(255,255,255,.75) .2rem,transparent .2rem);
+  background-size:5.125rem 5.125rem;background-position:-.2rem -.2rem;
+  -webkit-mask-image:radial-gradient(circle 15rem at var(--mx,-60rem) var(--my,-60rem),#000 0,transparent 100%);
+  mask-image:radial-gradient(circle 15rem at var(--mx,-60rem) var(--my,-60rem),#000 0,transparent 100%);
+}
+.sec-label{
+  position:absolute;left:6rem;top:6.4rem;display:inline-flex;align-items:center;padding:1rem 2.6rem 1rem 2rem;border-radius:99rem;background:var(--slate);box-shadow:0 .8rem 1.6rem rgba(0,0,0,.25);
+  font-family:var(--mono);font-size:1.3rem;letter-spacing:.2em;text-transform:uppercase;color:#fff;
+}
+.sec-label::before{content:"";display:inline-block;width:2.6rem;height:.15rem;margin-right:1rem;vertical-align:middle;background:var(--gold)}
+.scroll-hint{
+  position:absolute;left:50%;bottom:3.4rem;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:.2rem;
+  font-family:var(--mono);font-size:1.2rem;letter-spacing:.3em;text-transform:uppercase;color:var(--slate);animation:bob 2s ease-in-out infinite;
+}
+.scroll-hint svg{width:2.4rem;height:2.4rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@keyframes bob{50%{transform:translateY(.7rem)}}
+
+
+/* about chips, project tags, links */
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:1rem;justify-content:center}
+.chips li{font-family:var(--mono);font-size:1.15rem;letter-spacing:.05em;padding:.5rem 1.4rem;border:.12rem solid var(--slate);border-radius:99rem;color:var(--slate);transition:background .25s,color .25s,translate .25s}
+.chips li:hover{background:var(--slate);color:#fff;translate:0 -.2rem}
+.tags span,.note{font-family:var(--mono)}
+.dd-card li{transition:translate .3s cubic-bezier(.3,1.4,.5,1)}
+.dd-card li:hover{translate:.8rem 0}
+.dd-card h3 a::after{content:" ↗";color:var(--teal);opacity:0;transition:opacity .25s}
+.dd-card li:hover h3 a::after,.dd-card h3 a:focus-visible::after{opacity:1}
+.contact a{position:relative;display:inline-block;transition:color .2s,padding-left .3s}
+.contact a::before{content:"→";position:absolute;left:0;opacity:0;transition:opacity .3s}
+.contact a:hover{padding-left:1.8rem}.contact a:hover::before{opacity:1}
+
+/* skill icons: idle micro-animations */
+.skill:nth-child(1) .front img{animation:floaty 5s ease-in-out infinite}
+.skill:nth-child(2) .front img{animation:spin 24s linear infinite}
+.skill:nth-child(3) .front img{animation:floaty 6s ease-in-out .6s infinite}
+@keyframes floaty{50%{translate:0 -.6rem}}
+@keyframes spin{to{rotate:360deg}}
+
+@media (max-width:860px){
+  .sec-label,.scroll-hint{display:none}
+  .grid::before{display:none}
+  
+  .chips li{font-size:.7rem;padding:.3rem .8rem}
+}
+@media (max-width:860px){
+  .skill:nth-child(n) .front img{width:auto;height:4.4rem;margin:0 0 .6rem}
+  .torn{height:18rem;bottom:-8rem}
+}
+/* skill details: centered between the divider and the bottom bar */
+.skill .back-body{flex:1;width:100%;display:flex;flex-direction:column;justify-content:center;padding-bottom:4.4rem}
+.skill .back-body p{margin-top:2.2rem}
+.skill .back-body p:first-child{margin-top:0}
+@media (max-width:860px){
+  .skill .back-body{padding-bottom:1.6rem}
+  .skill .back-body p{margin-top:.6rem}
+  .skill .back-body p:first-child{margin-top:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

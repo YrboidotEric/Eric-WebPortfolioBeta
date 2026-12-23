@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio of Yrboi Ericc — Computer Engineering student: embedded systems, networks, and creative builds.">
+  <meta name="theme-color" content="#087d74">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <title>Yrboi Ericc — Computer Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&family=Hanken+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Jost:wght@400;500;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-view="home">
+<!-- INTRO: slides up after a moment (or on click / key press) -->
+<div class="splash" id="splash" role="button" tabindex="0" aria-label="Click to enter the site">
+  <div class="grid"></div>
+  <div class="splash-inner">
+    <img class="splash-face" src="assets/doodle1.png" alt="" aria-hidden="true">
+    <div class="splash-name">Yrboi Ericc</div>
+    <p class="splash-role">Computer Engineer</p>
+  </div>
+  <p class="splash-hint">Click anywhere to enter<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></p>
+</div>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <a href="#home" class="avatar" aria-label="Back to home" data-nav="home">
+      <img class="stars s-a" src="assets/doodle1_star.png" alt="">
+      <img class="stars s-b" src="assets/doodle2_star.png" alt="">
+      <img class="face f-a" src="assets/doodle1.png" alt="Illustrated portrait of Eric">
+      <img class="face f-b" src="assets/doodle2.png" alt="" aria-hidden="true">
+    </a>
+
+    <p class="tagline">Artists thrive on chaos; Engineers thrive on efficiency. Luckily, I bridge the gap—building clean, functional systems out of messy ideas.</p>
+
+    <a class="cv" href="assets/cv.pdf" download="Jhon-Eric-Penaflorida-Resume.pdf">Download CV</a>
+
+    <div class="contact">
+      <h2>Contact me:</h2>
+      <ul>
+        <li><a href="https://github.com/YrboidotEric" target="_blank" rel="noopener">Github</a></li>
+        <li><a href="https://www.linkedin.com/in/jhon-eric-pe%C3%B1aflorida-160426414/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://www.facebook.com/jhon.penaflorida.2024" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://www.instagram.com/yrboi.eric" target="_blank" rel="noopener">Instagram</a></li>
+      </ul>
+      <p class="copy">2026 © Yrboi Ericc</p>
+    </div>
+  </aside>
+
+  <!-- STAGE -->
+  <main class="stage">
+    <div class="grid" aria-hidden="true"></div>
+    <nav class="nav" aria-label="Main">
+      <span class="nav-ind" aria-hidden="true"></span>
+      <a href="#about"    data-nav="about">About</a>
+      <a href="#skills"   data-nav="skills">Skills</a>
+      <a href="#projects" data-nav="projects">Projects</a>
+    </nav>
+
+    <!-- section dots: scroll or click to move between parts -->
+    <div class="pager" aria-label="Sections">
+      <a href="#home" data-nav="home" title="Home" aria-label="Home"></a>
+      <a href="#about" data-nav="about" title="About" aria-label="About"></a>
+      <a href="#skills" data-nav="skills" title="Skills" aria-label="Skills"></a>
+      <a href="#projects" data-nav="projects" title="Projects" aria-label="Projects"></a>
+    </div>
+
+    <!-- HOME -->
+    <section class="view" id="home" aria-label="Home">
+      <div class="hero">
+        <h1>Yrboi Ericc</h1>
+        <p>Computer Engineer</p>
+      </div>
+      <div class="scroll-hint" aria-hidden="true">Scroll<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="view" id="about" aria-label="About">
+      <span class="sec-label" aria-hidden="true">01 / About</span>
+      <div class="card about-card">
+        <p>Hi, I’m Jhon Eric, a student passionate about learning, building, and turning ideas into practical solutions.</p>
+        <p>I’m currently studying Bachelor of Science in Computer Engineering at Rizal Technological University, where I spend my time exploring</p>
+        <p>Whether it’s working on class projects, experimenting with new tools, or collaborating with others, I enjoy figuring out how things work and how to make them better.</p>
+        <ul class="chips"><li>BS Computer Engineering</li><li>Rizal Technological University</li><li>Capstone · SmartAGOS</li></ul>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="view" id="skills" aria-label="Skills">
+      <span class="sec-label" aria-hidden="true">02 / Skills</span>
+      <div class="skills">
+        <button class="skill" aria-expanded="false">
+          <span class="front">
+            <img src="assets/embedded_skill.png" alt="">
+            <h3>Embedded<br>&amp; Circuits</h3>
+            <small class="hint">Tap to open</small>
+          </span>
+          <span class="back">
+            <h3>ESP32 • Proteus 8 • CAD</h3>
+            <div class="back-body">
+            <p>Microcontroller interfacing (ESP32, Arduino Uno)</p>
+            <p>Digital &amp; logic circuit design</p>
+            <p>Proteus 8, AutoCAD / Drafting, MATLAB</p>
+            </div>
+          </span>
+          <span class="bar"></span>
+        </button>
+
+        <button class="skill" aria-expanded="false">
+          <span class="front">
+            <img src="assets/network_skill.png" alt="">
+            <h3>Networks &amp;<br>Systems</h3>
+            <small class="hint">Tap to open</small>
+          </span>
+          <span class="back">
+            <h3>Cisco • Wireshark • Linux/CLI</h3>
+            <div class="back-body">
+            <p>Routing, subnetting &amp; VLAN concepts</p>
+            <p>Packet inspection &amp; troubleshooting</p>
+            <p>System requirements &amp; data-flow mapping</p>
+            <p>Technical documentation &amp; test plans</p>
+            </div>
+          </span>
+          <span class="bar"></span>
+        </button>
+
+        <button class="skill" aria-expanded="false">
+          <span class="front">
+            <img src="assets/code_skill.png" alt="">
+            <h3>Code, Data<br>&amp; Creative</h3>
+            <small class="hint">Tap to open</small>
+          </span>
+          <span class="back">
+            <h3>Python • Colab • Visuals</h3>
+            <div class="back-body">
+            <p>Python (NumPy, Google Colab)</p>
+            <p>UI/slide/certificate design (Canva, web tools)</p>
+            <p>Event hosting, facilitation &amp; team leads</p>
+            </div>
+          </span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="view" id="projects" aria-label="Projects">
+      <span class="sec-label" aria-hidden="true">03 / Projects</span>
+      <div class="projects" id="projects-wrap">
+        <button class="discover" id="discover" aria-expanded="false" aria-controls="project-list">
+          <span>Discover</span>
+          <img class="chev" src="assets/dropdown_button.png" alt="" aria-hidden="true">
+        </button>
+
+        <!-- simple drop-down list (its own card) -->
+        <div class="dropdown" id="project-list" inert>
+          <div class="dropdown-inner">
+            <div class="card dd-card">
+              <ol>
+              <li>
+                <h3><a href="https://github.com/YrboidotEric" target="_blank" rel="noopener">SmartAGOS — IoT Flood Early Warning System</a></h3>
+                <p class="tags"><span>Capstone</span><span>2026–Present</span></p>
+              </li>
+              <li>
+                <h3><a href="https://github.com/YrboidotEric" target="_blank" rel="noopener">RTU FairSpace — Event &amp; Venue Booking System</a></h3>
+                <p class="tags"><span>Java Swing</span><span>Flat-File</span></p>
+              </li>
+              <li>
+                <h3><a href="https://github.com/YrboidotEric" target="_blank" rel="noopener">SurgeFlex (SwiftStride) — Sportswear Shop</a></h3>
+                <p class="tags"><span>Java Swing</span><span>Desktop UI</span></p>
+              </li>
+            </ol>
+              <p class="note">You can browse the code, documentation, and files for these builds on my <a href="https://github.com/YrboidotEric" target="_blank" rel="noopener">GitHub</a>.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- description: separate card, never part of the bar/dropdown -->
+        <div class="card desc-card">
+          A collection of hands-on projects spanning my Computer Engineering coursework, lab exercises, and capstone research—alongside a few self-directed mini-systems I built during my leisure time to experiment with UI, logic, and practical workflows.
+        </div>
+      </div>
+    </section>
+
+    <div class="torn" aria-hidden="true"></div>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
