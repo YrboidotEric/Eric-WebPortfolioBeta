@@ -190,33 +190,7 @@ body:not(.intro-done) .nav{translate:0 -12rem;opacity:0}
 .note{margin-top:4.2rem;font-size:1.1rem;letter-spacing:.08em;color:var(--muted)}
 
 /* ---------------- Small screens: drop the fixed canvas ---------------- */
-@media (max-width:860px){
-  html{font-size:16px}
-  body{display:block}
-  .app{height:auto;min-height:100vh;grid-template-columns:1fr}
-  .sidebar{padding:20px;flex-direction:row;flex-wrap:wrap;gap:14px;align-items:center}
-  .avatar{width:120px;margin:0}
-  .tagline{flex:1 1 220px;font-size:.85rem;line-height:1.35}
-  .cv{margin:0;font-size:.8rem}
-  .contact{flex:1 1 100%;margin:0}.contact h2{font-size:.9rem}.contact a{font-size:.85rem}
-  .contact ul{display:flex;gap:16px}.contact li{line-height:1.6}
-  .copy{display:none}
-  .stage{min-height:46rem}
-  .nav{top:1rem;right:auto;left:50%;transform:translateX(-50%);height:2.8rem}
-  .nav a{width:5.6rem;font-size:.7rem}
-  .grid{left:.8rem;right:.8rem;top:.8rem;background-size:2.4rem 2.4rem}
-  .hero{top:19rem}.hero h1{width:15rem;height:3.6rem;font-size:1.8rem;border-radius:1rem}.hero p{font-size:.95rem;margin-top:.8rem}
-  .about-card{top:5rem;width:calc(100% - 2rem);min-height:0;padding:2rem 1.4rem;font-size:.9rem;line-height:1.4;gap:1rem;border-radius:2rem}
-  .skills{top:5rem;flex-direction:column;gap:1rem;width:calc(100% - 3rem)}
-  .skill{width:100%;height:12rem;border-radius:2.4rem}
-  .skill .front{padding-top:1.6rem}.skill h3{font-size:1rem;line-height:1.3}
-  .skill .back h3{padding:1rem .8rem .6rem;font-size:.7rem;line-height:1.2}.skill .back p{margin-top:.6rem;font-size:.75rem;line-height:1.3}.skill .back h3 + p{margin-top:.8rem}
-  .skill .bar{width:6rem;height:.6rem;bottom:.6rem}.skill .hint{font-size:.7rem;margin-top:.3rem}
-  .projects{top:5rem;width:calc(100% - 2rem)}
-  .discover{height:3.6rem;padding-left:2rem;font-size:.9rem}.chev{width:2.8rem;height:2.8rem}
 
-  .dd-card h3{font-size:.95rem;line-height:1.3}.tags span{font-size:.75rem}.dd-card ol{gap:1.4rem}.note{font-size:.7rem;margin-top:1.4rem}
-}
 /* ---------------- Intro splash (slides up to reveal the site) ---------------- */
 .splash{
   position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--teal);cursor:pointer;
@@ -233,12 +207,7 @@ body:not(.intro-done) .nav{translate:0 -12rem;opacity:0}
   box-shadow:0 1.2rem 2.4rem rgba(0,0,0,.3);
 }
 .splash-role{margin-top:2.4rem;color:#ffe14d;font-weight:700;font-size:2.9rem;letter-spacing:.16em}
-@media (max-width:860px){
-  .splash-face{width:9rem;margin-bottom:1.6rem}
-  .splash-name{width:min(90vw,26rem);height:5.2rem;font-size:3rem;border-radius:1.6rem}
-  .splash-role{font-size:1.3rem}
-  .splash .grid{left:1rem;right:1rem;top:1rem;bottom:1rem}
-}
+
 /* splash hint */
 .splash:focus-visible{outline-offset:-1rem}
 .splash-hint{
@@ -300,15 +269,7 @@ body:not(.intro-done) .pager{opacity:0}
 .pager a:hover{background:#fff;transform:scale(1.3)}
 .pager a.active{height:3.2rem;background:var(--gold)}
 
-@media (max-width:860px){
-  .projects.open{translate:none}
-  .desc-card{margin-top:1.4rem;padding:1.4rem;font-size:.85rem;line-height:1.4;border-radius:2rem}
-  .projects.open .desc-card{margin-top:1rem}
-  .dd-card{padding:1.4rem;border-radius:2rem}
-  .dd-card h3{font-size:.95rem;line-height:1.3}.dd-card .tags span{font-size:.75rem}.dd-card .note{font-size:.7rem;margin-top:1rem}
-  .pager{display:none}
-  .splash-hint{font-size:.85rem;bottom:3rem}.splash-hint svg{width:2rem;height:2rem}
-}
+
 /* =================== Presentation polish =================== */
 /* easier reading: tighter tracking on paragraphs */
 .about-card,.desc-card{letter-spacing:.04em}
@@ -365,23 +326,109 @@ body:not(.intro-done) .pager{opacity:0}
 @keyframes floaty{50%{translate:0 -.6rem}}
 @keyframes spin{to{rotate:360deg}}
 
-@media (max-width:860px){
-  .sec-label,.scroll-hint{display:none}
-  .grid::before{display:none}
-  
-  .chips li{font-size:.7rem;padding:.3rem .8rem}
-}
-@media (max-width:860px){
-  .skill:nth-child(n) .front img{width:auto;height:4.4rem;margin:0 0 .6rem}
-  .torn{height:18rem;bottom:-8rem}
-}
+
+
 /* skill details: centered between the divider and the bottom bar */
 .skill .back-body{flex:1;width:100%;display:flex;flex-direction:column;justify-content:center;padding-bottom:4.4rem}
 .skill .back-body p{margin-top:2.2rem}
 .skill .back-body p:first-child{margin-top:0}
+
+/* =====================================================================
+   PHONES & SMALL TABLETS (<= 860px)
+   The desktop layout above is untouched. Here the sidebar is split into a
+   compact header (doodle + tagline) and a footer (CV + contact), and every
+   section flows naturally so nothing overlaps.
+   ===================================================================== */
 @media (max-width:860px){
-  .skill .back-body{padding-bottom:1.6rem}
-  .skill .back-body p{margin-top:.6rem}
+  html{font-size:16px}
+  html,body{overflow-x:hidden}
+  body{-webkit-text-size-adjust:100%}
+
+  /* page = header row / stage / footer */
+  .app{height:auto;min-height:100vh;min-height:100svh;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto auto;padding-bottom:env(safe-area-inset-bottom)}
+  .sidebar{display:contents}
+  .avatar{grid-column:1;grid-row:1;align-self:center;width:7.8rem;margin:1.1rem 0 1.1rem 1.2rem}
+  .tagline{grid-column:2;grid-row:1;align-self:center;margin:1.1rem 1.2rem 1.1rem 1rem;padding:.7rem 0;font-size:.8rem;line-height:1.4;letter-spacing:.03em}
+  .stage{grid-column:1/-1;grid-row:2;min-height:calc(100vh - 11rem);min-height:calc(100svh - 11rem);display:grid;grid-template-rows:auto 1fr;border:0}
+  .cv{grid-column:1/-1;grid-row:3;justify-self:center;align-self:auto;margin:1.6rem 0 0;padding:.75rem 2rem;font-size:.85rem}
+  .contact{grid-column:1/-1;grid-row:4;margin:0;padding:1.2rem 1.2rem 0;text-align:center}
+  .contact h2{font-size:.8rem;margin-bottom:.4rem}
+  .contact ul{display:flex;justify-content:center;flex-wrap:wrap;gap:.2rem 1.4rem}
+  .contact li{line-height:1.8}
+  .contact a{font-size:.9rem}
+  .contact a:hover{padding-left:0}.contact a::before{display:none}
+  .copy{margin:.8rem 0 1.4rem;font-size:.78rem}
+
+  /* grid backdrop: smaller cells, no cursor spotlight on touch (that was the stuck "overlapping" glow) */
+  .grid{left:.8rem;right:.8rem;top:.8rem;background-size:2.6rem 2.6rem}
+  .grid::before,.grid::after{display:none}
+
+  /* nav pill sits in the flow at the top of the stage */
+  .nav{position:relative;grid-row:1;top:auto;right:auto;justify-self:center;margin:1.3rem 0 0;width:calc(100% - 2.4rem);max-width:24rem;height:3.2rem;padding:.3rem}
+  .nav a{flex:1 1 0;width:auto;font-size:.68rem;letter-spacing:.08em}
+  .nav a:hover{letter-spacing:.08em}
+  .nav a::after{display:none}
+  .nav-ind{top:.3rem;bottom:.3rem}
+  .pager{display:none}
+
+  /* views flow normally (all stacked in one cell so page transitions still overlap) */
+  .view{position:relative;inset:auto;grid-row:2;grid-column:1;padding:1rem 1.2rem 11rem}
+  .sec-label{position:relative;left:auto;top:auto;font-size:.68rem;letter-spacing:.16em;padding:.55rem 1.3rem .55rem 1rem;margin-top:.8rem}
+  .sec-label::before{width:1.4rem;margin-right:.7rem}
+
+  /* torn paper: natural proportions, anchored to the bottom */
+  .torn{left:-12%;width:130%;height:auto;aspect-ratio:1577/981;bottom:-10.8rem}
+
+  /* home */
+  #home{padding-top:5svh}
+  .hero{position:relative;left:auto;top:auto;transform:none;width:100%;margin:0}
+  .hero h1{width:min(100%,21rem);height:5rem;margin:0 auto;font-size:2.6rem;border-radius:1.6rem}
+  .hero p{margin-top:1.1rem;font-size:1rem;letter-spacing:.14em}
+  .scroll-hint{display:none}
+
+  /* about */
+  .about-card{position:relative;top:auto;left:auto;transform:none;width:auto;min-height:0;margin-top:1.2rem;padding:1.8rem 1.4rem;gap:1rem;border-radius:2.2rem;font-size:.92rem;line-height:1.55;letter-spacing:.02em}
+  .chips li{font-size:.66rem;padding:.35rem .9rem}
+
+  /* skills: stacked cards, tap to flip */
+  .skills{position:relative;top:auto;left:auto;transform:none;flex-direction:column;gap:1.1rem;margin-top:1.2rem}
+  .skill{display:grid;width:100%;height:auto;min-height:14.5rem;border-radius:2.6rem}
+  .skill:hover,.skill.open{transform:none}
+  .skill .front,.skill .back{position:relative;inset:auto;grid-area:1/1}
+  .skill .front{justify-content:center;padding:1.4rem 1rem 3rem}
+  .skill:nth-child(n) .front img{width:auto;height:5.4rem;margin:0 0 .7rem}
+  .skill .front img + h3{margin-top:0}
+  .skill h3{font-size:1.15rem;line-height:1.35}
+  .skill .hint{margin-top:.5rem;font-size:.66rem}
+  .skill .back h3{padding:1.2rem 1rem .8rem;font-size:.72rem;line-height:1.3}
+  .skill .back-body{padding:0 0 3rem}
+  .skill .back-body p{padding:0 1.2rem;margin-top:.8rem;font-size:.88rem;line-height:1.45}
   .skill .back-body p:first-child{margin-top:0}
+  .skill .bar{width:9rem;height:.8rem;bottom:.9rem}
+
+  /* projects */
+  .projects{position:relative;top:auto;left:auto;transform:none;width:auto;margin-top:1.2rem}
+  .projects.open{translate:none}
+  .discover{height:3.8rem;padding:0 .5rem 0 1.6rem;font-size:.82rem;letter-spacing:.14em}
+  .chev{width:2.9rem;height:2.9rem}
+  .dropdown-inner{padding:0 1.2rem 1.6rem;margin:0 -1.2rem -1.6rem}
+  .dd-card{margin-top:.8rem;padding:1.3rem;border-radius:1.8rem}
+  .dd-card ol{gap:1.1rem}
+  .dd-card h3{font-size:.95rem;line-height:1.3;margin-bottom:.3rem}
+  .dd-card .tags span{font-size:.68rem;padding:.1rem .8rem}
+  .dd-card .note{margin-top:1rem;font-size:.66rem}
+  .desc-card{margin-top:1.2rem;padding:1.4rem;border-radius:1.8rem;font-size:.88rem;line-height:1.5;letter-spacing:.02em}
+  .projects.open .desc-card{margin-top:1rem}
+
+  /* intro screen */
+  .splash-face{width:9rem;margin-bottom:1.6rem}
+  .splash-name{width:min(88vw,26rem);height:5.2rem;font-size:2.6rem;border-radius:1.6rem}
+  .splash-role{margin-top:1.4rem;font-size:1.15rem}
+  .splash .grid{left:1rem;right:1rem;top:1rem;bottom:1rem;background-size:2.6rem 2.6rem}
+  .splash-hint{bottom:2.6rem;font-size:.8rem}
+  .splash-hint svg{width:2rem;height:2rem}
 }
+/* touch screens of any size: no hover spotlight */
+@media (hover:none){.grid::after{display:none}}
+
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

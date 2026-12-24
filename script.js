@@ -77,8 +77,8 @@
   /* ---------- Scroll / swipe / keys move between sections ---------- */
   const wide = window.matchMedia('(min-width: 861px)');
   let lockUntil = 0, lastWheel = 0;
-  function step(d) {
-    if (!wide.matches || !body.classList.contains('intro-done') || !current) return;
+  function step(d, force) {
+    if ((!wide.matches && !force) || !body.classList.contains('intro-done') || !current) return;
     const now = Date.now();
     if (now < lockUntil) return;
     const n = order.indexOf(current.id) + d;
@@ -96,18 +96,20 @@
     if (e.key === 'ArrowDown' || e.key === 'PageDown') step(1);
     else if (e.key === 'ArrowUp' || e.key === 'PageUp') step(-1);
   });
-  let touchY = null;
-  window.addEventListener('touchstart', e => { touchY = e.touches[0].clientY; }, { passive: true });
+  let touchX = null, touchY = null;
+  window.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; touchY = e.touches[0].clientY; }, { passive: true });
   window.addEventListener('touchend', e => {
     if (touchY == null) return;
-    const dy = touchY - e.changedTouches[0].clientY;
-    if (Math.abs(dy) > 60) step(dy > 0 ? 1 : -1);
-    touchY = null;
+    const dx = touchX - e.changedTouches[0].clientX, dy = touchY - e.changedTouches[0].clientY;
+    if (wide.matches) { if (Math.abs(dy) > 60) step(dy > 0 ? 1 : -1); }                      // swipe up/down
+    else if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx > 0 ? 1 : -1, true); // phones: swipe left/right
+    touchX = touchY = null;
   }, { passive: true });
 
   /* ---------- Grid spotlight (follows the cursor) ---------- */
   const grids = [...document.querySelectorAll('.grid')];
   window.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;               // touch would leave the glow stuck on screen
     grids.forEach(g => {
       const r = g.getBoundingClientRect();
       g.style.setProperty('--mx', (e.clientX - r.left) + 'px');
